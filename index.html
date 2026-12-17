@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Braveで開く</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;margin:0;min-height:100vh;display:flex;
+       align-items:center;justify-content:center;background:#111;color:#eee;text-align:center}
+  .box{padding:24px;max-width:360px}
+  a.btn{display:block;margin:14px 0;padding:16px;border-radius:12px;font-size:18px;font-weight:600;text-decoration:none}
+  .brave{background:#fb542b;color:#fff}
+  .yt{background:#333;color:#eee;font-size:15px;font-weight:400}
+  p{color:#aaa;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1 style="font-size:20px">Braveで開く</h1>
+  <div id="msg"><p>動画IDが見つかりません。</p></div>
+</div>
+<script>
+(function () {
+  var m = /[?&]v=([\w-]{11})(?:&|$)/.exec(location.search);   // 動画IDは11文字の英数字・_・- だけ許可
+  if (!m) return;
+  var yt = "https://www.youtube.com/watch?v=" + m[1];
+  var brave = "brave://open-url?url=" + encodeURIComponent(yt);
+  document.getElementById("msg").innerHTML =
+    '<a class="btn brave" id="go" href="' + brave + '">🦁 Braveで開く</a>' +
+    '<a class="btn yt" href="' + yt + '">YouTubeアプリ／ブラウザで開く</a>' +
+    '<p>開かないときは、上のボタンをもう一度タップしてください。</p>';
+  setTimeout(function () { location.href = brave; }, 300);   // 自動で試す（ブロックされたらボタンをタップ）
+})();
+</script>
+</body>
+</html>
